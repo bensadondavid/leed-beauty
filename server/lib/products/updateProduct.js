@@ -13,6 +13,9 @@ const updateProduct = async(req, res)=>{
             RETURNING *`,
             [id, name, slug, brand, color, price, quantity, description, image_url, category, is_active ]
         )
+        if(result.rows.length === 0){
+            return res.status(400).json({message : 'Product not found'})
+        }
         const product = result.rows[0]
         res.status(200).json({product : product})
     }

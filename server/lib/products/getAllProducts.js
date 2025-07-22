@@ -5,6 +5,9 @@ const getAllProducts = async (req, res)=>{
         const result = await pool.query(
             `SELECT * FROM products`,
         )
+         if(result.rows.length === 0){
+            return res.status(400).json({message : 'No product found'})
+        }
         const products = result.rows
         res.status(200).json({products})
     }

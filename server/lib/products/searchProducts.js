@@ -8,6 +8,9 @@ const searchProducts = async(req, res)=>{
             `SELECT * FROM products where name ILIKE $1 LIMIT 3`,
             [`${search}%`]
         )
+        if(result.rows.length === 0){
+            return res.status(400).json({message : 'Product not found'})
+        }
         const products = result.rows
         res.status(200).json({products : products})
     }

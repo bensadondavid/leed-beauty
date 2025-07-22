@@ -7,6 +7,9 @@ const deleteProduct = async(req, res)=>{
             `DELETE FROM products where id = $1`,
             [id]
         )
+        if(result.rowCount === 0){
+            return res.status(400).json({message : "Product not found"})
+        }
         res.status(200).json({message : 'Product deleted'})
     }
     catch(error){
